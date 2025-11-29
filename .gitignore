@@ -1,0 +1,6 @@
+# Ignore all files except for the gitignore, mods.json, and update_all.sh
+
+*
+!.gitignore
+!mods.json
+!update_all.sh
