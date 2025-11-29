@@ -11,6 +11,11 @@
                             "name": "KubeJS",
                             "remote": "git@github.com:KubeJS-Mods/KubeJS.git",
                             "branch": "main"
+                        },
+                        {
+                            "name": "Rhino",
+                            "remote": "git@github.com:KubeJS-Mods/Rhino.git",
+                            "branch": "main"
                         }
                     ]
                 },
@@ -23,9 +28,19 @@
                             "branch": "2001"
                         },
                         {
+                            "name": "Rhino",
+                            "remote": "git@github.com:KubeJS-Mods/Rhino.git",
+                            "branch": "2001"
+                        },
+                        {
                             "name": "KubeJS Additions",
                             "remote": "git@github.com:Hunter19823/kubejsadditions.git",
                             "branch": "1.20.1"
+                        },
+                        {
+                            "name": "KubeJS-Thermal",
+                            "remote": "git@github.com:KubeJS-Mods/KubeJS-Thermal.git",
+                            "branch": "2001"
                         }
                     ]
                 },
@@ -38,9 +53,24 @@
                             "branch": "1902"
                         },
                         {
+                            "name": "Rhino",
+                            "remote": "git@github.com:KubeJS-Mods/Rhino.git",
+                            "branch": "1902"
+                        },
+                        {
                             "name": "KubeJS Additions",
                             "remote": "git@github.com:Hunter19823/kubejsadditions.git",
                             "branch": "1.19.2"
+                        },
+                        {
+                            "name": "KubeJS-Thermal",
+                            "remote": "git@github.com:KubeJS-Mods/KubeJS-Thermal.git",
+                            "branch": "1902"
+                        },
+                        {
+                            "name": "KubeJS-Immersive-Engineering",
+                            "remote": "git@github.com:KubeJS-Mods/KubeJS-Immersive-Engineering.git",
+                            "branch": "1902"
                         }
                     ]
                 }
