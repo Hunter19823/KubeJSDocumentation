@@ -5,4 +5,4 @@
 !mods.json
 !update_all.sh
 !.cursor/rules/cleancode.mdc
-!*.mdc
+!/.cursor/rules/*.mdc
