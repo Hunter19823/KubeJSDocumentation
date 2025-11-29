@@ -1,0 +1,45 @@
+{
+    "name": "mods",
+    "nested": [
+        {
+            "name": "1.21.1",
+            "nested": [
+                {
+                    "name": "KubeJS",
+                    "remote": "git@github.com:KubeJS-Mods/KubeJS.git",
+                    "branch": "main"
+                }
+            ]
+        },
+        {
+            "name": "1.20.1",
+            "nested": [
+                {
+                    "name": "KubeJS",
+                    "remote": "git@github.com:KubeJS-Mods/KubeJS.git",
+                    "branch": "2001"
+                },
+                {
+                    "name": "KubeJS Additions",
+                    "remote": "git@github.com:Hunter19823/kubejsadditions.git",
+                    "branch": "1.20.1"
+                }
+            ]
+        },
+        {
+            "name": "1.19.2",
+            "nested": [
+                {
+                    "name": "KubeJS",
+                    "remote": "git@github.com:KubeJS-Mods/KubeJS.git",
+                    "branch": "1902"
+                },
+                {
+                    "name": "KubeJS Additions",
+                    "remote": "git@github.com:Hunter19823/kubejsadditions.git",
+                    "branch": "1.19.2"
+                }
+            ]
+        }
+    ]
+}
