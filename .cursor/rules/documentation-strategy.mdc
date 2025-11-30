@@ -1,0 +1,118 @@
+---
+alwaysApply: true
+description: Strategies and guidelines for documenting KubeJS code and wiki entries.
+---
+
+# KubeJS Documentation Strategy
+
+## Tooling Guidelines
+
+- If the search tool fails, use the grep tool instead
+- If you cannot find a file you are looking for, ask the user to locate it
+- Make small edits when making files
+  - Split changes into sections
+  - Insert changes by line numbers, rather than re-writing whole documents
+
+## Documenting Java Classes
+
+### Verification and Accuracy
+- **Always verify against source code** - Assume any wiki document may be misleading or out of date
+- Only make edits based on the specific version you're working with
+- Avoid looking at multiple versions simultaneously to prevent hallucinations between versions
+
+### Version and Modloader Structure
+- **KubeJS 1.21+**: Uses NeoForge modloader
+  - Single `src` folder structure
+- **KubeJS 1.20 and below**: Uses Architectury to support Fabric and Forge
+  - `common` folder: Shared code across modloaders
+  - `fabric` folder: Fabric-specific code
+  - `forge` folder: Forge-specific code
+
+### Documentation Rules
+- **Do NOT document** properties annotated with `@HideFromJS`
+- **Do NOT document** private or package-private properties
+- **Include** any `@Info` annotations as documentation if nothing else is provided
+
+## Wiki Formatting
+
+- Use the KubeJS Wiki's custom tab formatting to separate version-specific information
+
+## Linking to Source Code
+
+- Repository name and branch name are located in the root directory's `mods.json` file
+- Use this information when constructing GitHub links to files
+
+## Common Entry Points for Code References
+
+### 1.21
+
+#### KubeJS
+- `BuiltinKubeJSPlugin`: `Repositories\mods\1.21.1\KubeJS\src\main\java\dev\latvian\mods\kubejs\plugin\builtin\BuiltinKubeJSPlugin.java`
+- `BuiltinKubeJSClientPlugin`: `Repositories\mods\1.21.1\KubeJS\src\main\java\dev\latvian\mods\kubejs\plugin\builtin\BuiltinKubeJSClientPlugin.java`
+
+### 1.20
+
+#### KubeJS
+
+**Common:**
+- `BuiltinKubeJSPlugin`: `Repositories\mods\1.20.1\KubeJS\common\src\main\java\dev\latvian\mods\kubejs\BuiltinKubeJSPlugin.java`
+- `BuiltinKubeJSClientPlugin`: `Repositories\mods\1.20.1\KubeJS\common\src\main\java\dev\latvian\mods\kubejs\client\BuiltinKubeJSClientPlugin.java`
+
+**Fabric:**
+- `BuiltinKubeJSFabricPlugin`: `Repositories\mods\1.20.1\KubeJS\fabric\src\main\java\dev\latvian\mods\kubejs\fabric\BuiltinKubeJSFabricPlugin.java`
+- `BuiltinKubeJSFabricClientPlugin`: `Repositories\mods\1.20.1\KubeJS\fabric\src\main\java\dev\latvian\mods\kubejs\fabric\BuiltinKubeJSFabricClientPlugin.java`
+
+**Forge:**
+- `BuiltinKubeJSForgePlugin`: `Repositories\mods\1.20.1\KubeJS\forge\src\main\java\dev\latvian\mods\kubejs\forge\BuiltinKubeJSForgePlugin.java`
+- `BuiltinKubeJSForgeClientPlugin`: `Repositories\mods\1.20.1\KubeJS\forge\src\main\java\dev\latvian\mods\kubejs\forge\BuiltinKubeJSForgeClientPlugin.java`
+
+#### KubeJS Additions
+
+**Common:**
+- `AdditionsPlugin`: `Repositories\mods\1.20.1\KubeJS Additions\common\src\main\java\pie\ilikepiefoo\AdditionsPlugin.java`
+- `JEIPlugin`: `Repositories\mods\1.20.1\KubeJS Additions\common\src\main\java\pie\ilikepiefoo\compat\jei\JEIPlugin.java`
+- `JEIKubeJSPlugin`: `Repositories\mods\1.20.1\KubeJS Additions\common\src\main\java\pie\ilikepiefoo\compat\jei\JEIKubeJSPlugin.java`
+
+**Fabric:**
+- `FabricPlugin`: `Repositories\mods\1.20.1\KubeJS Additions\fabric\src\main\java\pie\ilikepiefoo\fabric\FabricPlugin.java`
+
+#### KubeJS-Thermal
+- `KubeJSThermalPlugin`: `Repositories\mods\1.20.1\KubeJS-Thermal\src\main\java\dev\latvian\mods\kubejs\thermal\KubeJSThermalPlugin.java`
+
+### 1.19
+
+#### KubeJS
+
+**Common:**
+- `BuiltinKubeJSPlugin`: `Repositories\mods\1.19.2\KubeJS\common\src\main\java\dev\latvian\mods\kubejs\BuiltinKubeJSPlugin.java`
+- `BuiltinKubeJSClientPlugin`: `Repositories\mods\1.19.2\KubeJS\common\src\main\java\dev\latvian\mods\kubejs\client\BuiltinKubeJSClientPlugin.java`
+
+**Fabric:**
+- `BuiltinKubeJSFabricPlugin`: `Repositories\mods\1.19.2\KubeJS\fabric\src\main\java\dev\latvian\mods\kubejs\fabric\BuiltinKubeJSFabricPlugin.java`
+- `BuiltinKubeJSFabricClientPlugin`: `Repositories\mods\1.19.2\KubeJS\fabric\src\main\java\dev\latvian\mods\kubejs\fabric\BuiltinKubeJSFabricClientPlugin.java`
+
+**Forge:**
+- `BuiltinKubeJSForgePlugin`: `Repositories\mods\1.19.2\KubeJS\forge\src\main\java\dev\latvian\mods\kubejs\forge\BuiltinKubeJSForgePlugin.java`
+- `BuiltinKubeJSForgeClientPlugin`: `Repositories\mods\1.19.2\KubeJS\forge\src\main\java\dev\latvian\mods\kubejs\forge\BuiltinKubeJSForgeClientPlugin.java`
+
+#### KubeJS Additions
+
+**Common:**
+- `AdditionsPlugin`: `Repositories\mods\1.19.2\KubeJS Additions\common\src\main\java\pie\ilikepiefoo\AdditionsPlugin.java`
+- `JEIPlugin`: `Repositories\mods\1.19.2\KubeJS Additions\common\src\main\java\pie\ilikepiefoo\compat\jei\JEIPlugin.java`
+
+**Fabric:**
+- `FabricPlugin`: `Repositories\mods\1.19.2\KubeJS Additions\fabric\src\main\java\pie\ilikepiefoo\fabric\FabricPlugin.java`
+
+#### KubeJS-Thermal
+- `KubeJSThermalPlugin`: `Repositories\mods\1.19.2\KubeJS-Thermal\src\main\java\dev\latvian\mods\kubejs\thermal\KubeJSThermalPlugin.java`
+
+#### KubeJS-Immersive-Engineering
+- `ImmersiveEngineeringKubeJSPlugin`: `Repositories\mods\1.19.2\KubeJS-Immersive-Engineering\src\main\java\dev\latvian\mods\kubejs\immersiveengineering\ImmersiveEngineeringKubeJSPlugin.java`
+
+## Wiki Reference Links
+
+- **Wiki Formatting Syntax**: `Repositories\KubeJS Wikis\KubeJS Wiki\README.md`
+- **Class Formatting Example 1**: `Repositories\KubeJS Wikis\KubeJS Wiki\wiki\ref\Unit\page.kubedoc`
+- **Representing Colors**: `Repositories\KubeJS Wikis\KubeJS Wiki\wiki\ref\MapColor\page.kubedoc`
+- **Class Formatting Example 2**: `Repositories\KubeJS Wikis\KubeJS Wiki\wiki\ref\BlockBuilder\page.kubedoc`

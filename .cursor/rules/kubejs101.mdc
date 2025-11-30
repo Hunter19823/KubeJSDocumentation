@@ -1,0 +1,131 @@
+---
+alwaysApply: true
+description: Context on how KubeJS works and how JavaScript translates to Java.
+---
+
+# KubeJS Architecture and JS-to-Java Translation
+
+## Core Understanding
+
+KubeJS is NOT the same as NodeJS or browser JavaScript. It uses a modified version of Mozilla's Rhino library that runs JavaScript on top of the Java Virtual Machine (JVM) through Java Reflection.
+
+## Layer Architecture
+
+### Layer 0: Operating System
+- Use relative file paths only (e.g., "world/data/example.nbt")
+- Avoid absolute paths (Windows: "C://Users/...", Linux: "/world/data/...")
+- File path differences between Windows and Linux must be handled via relative paths
+
+### Layer 2: Class Loader
+- JVM uses ClassLoaders to manage classes in runtime
+- Mod loaders (Fabric, Forge, NeoForge) control ClassLoaders
+- Mixins inject bytecode into classes before loading (built on ASM library)
+- Access Wideners modify access modifiers to break Java encapsulation
+- Mixins make inaccessible code accessible to mods
+
+### Layer 3: Mod Implementation
+- Each mod is a compiled jar file for a specific mod loader
+- Mod loaders define initialization standards and event hooks
+- KubeJS used Architectury (common layer) until 1.21 when Fabric support was dropped
+- Pre-1.18.2: Mojang code was obfuscated, required wrapper classes (EntityJS, ItemStackJS, etc.)
+- 1.18.2+: Rhino Remapping maps obfuscated names to human-readable versions
+- 1.21+: Remapping no longer necessary
+
+### Layer 4: JavaScript Layer (Rhino)
+- Rhino is a JavaScript interpreter running on Java runtime
+- Uses Java Reflection to access data, execute functions, create proxy classes
+- Can determine methods/fields of unknown types at runtime
+- Translates JavaScript text to JVM instructions
+- Does NOT implement every standard JavaScript feature
+- Does NOT have a traditional JS runtime like NodeJS/browser
+
+### Layer 5: KubeJS Plugins
+- Plugins configure Beans, Type Wrappers, and bindings
+- KubeJS has `BuiltinKubeJSPlugin` (common) and `BuiltinKubeJSClientPlugin` (client), as well as variants for different modloaders.
+- Addon plugins typically named `<ModName>KubeJSPlugin` or `<ModName>Plugin`
+- Plugins loaded via `kubejs.plugins.txt` in mod resource folders
+
+## Five Core Concepts
+
+### 1. Script Types
+- Separate logic by mod lifecycle
+- **Startup scripts**: Run during client/server initialization (both must agree on items/blocks/entities)
+- **Server scripts**: Server-only logic (no rendering concerns)
+- **Client scripts**: Client-only logic (rendering, visuals)
+- Single Player runs both Client and Server scripts (uses Internal Server)
+- Startup events may fire twice in single player (once for client, once for server)
+
+### 2. Bindings
+- **Bindings link JavaScript to Java** - fundamental connection mechanism
+- Script-type based global constants that expose Java objects to JS
+- Example: `ItemEvents` binding allows JS to reference Java ItemEvents object
+- Bindings provide event listening capabilities
+- 1.16.5-1.18.2: Single `onEvent(string, handler)` binding (hard to document, typos undetected)
+- 1.19+: Event Groups like `BlockEvents`, `ClientEvents` with script-type handlers (easier to document)
+
+### 3. Type Wrappers
+- **Problem**: JavaScript is loosely typed, Java is strictly typed
+- **Solution**: TypeWrappers convert JS values to specific Java types automatically
+- Example: String "minecraft:stick" → ItemStack of size 1
+- Example: Item object → ItemStack automatically
+- **Automatic conversions**:
+  - Strings to Enum values (if string exactly matches ENUM name)
+  - JSON objects to Records (1.19.2+)
+- **Ambiguous Arguments Exception**:
+  - Occurs when overloaded Java methods both support type wrapping
+  - Example: One method accepts String, another accepts ResourceLocation
+  - Solution: Use fully qualified method name on the object
+  - Rhino cannot determine intent from loosely-typed JS values
+
+### 4. Beans
+- Syntactic sugar for setter/getter methods
+- If Java object has `.setX()`, `.getX()`, or `.isX()`, JS can reference `X` as a field
+- For setters: Java method must return `void` to be valid bean
+- Example: `obj.setName("test")` can be written as `obj.name = "test"` in JS
+- Example: `obj.getName()` can be written as `obj.name` in JS
+
+### 5. Functional Interface Proxies
+- **Global type wrapper** converts JS functions to Java Functional Interfaces automatically
+- **Functional Interface**: Java interface with single, non-default, non-static method
+- **Usage**: JS functions (lambdas, named functions) can be passed where Java expects Functional Interfaces
+- **Event handlers are Functional Interfaces** - this is why you can listen to events in JS
+- Example patterns:
+  ```js
+  // Lambda
+  $EXAMPLE.performMagic((a, b) => a * b);
+  
+  // Named function
+  function magicDivide(a, b) { return a / b; }
+  $EXAMPLE.performMagic(magicDivide);
+  
+  // Function expression
+  $EXAMPLE.performMagic(function(a, b) { return a + b; });
+  ```
+
+## Key Translation Rules
+
+### JavaScript → Java Translation
+1. **Type Conversion**: TypeWrappers handle automatic conversion (String→ItemStack, etc.)
+2. **Method Calls**: Rhino Reflection allows calling Java methods from JS
+3. **Field Access**: Beans allow property-style access to getters/setters
+4. **Function Passing**: JS functions automatically convert to Functional Interfaces
+5. **Class Loading**: Use `Java.loadClass('package.ClassName')` to access Java classes
+
+### Common Patterns
+- Bindings provide global access to Java objects (e.g., `ItemEvents`, `BlockEvents`)
+- Event handlers are JS functions that implement Java Functional Interfaces
+- TypeWrappers make Java's strict typing work with JS's loose typing
+- Beans make Java's verbose getter/setter pattern feel like JS property access
+
+### Version Considerations
+- Pre-1.18.2: Use wrapper classes (EntityJS, ItemStackJS) due to obfuscation
+- 1.18.2-1.20.x: Rhino Remapping enabled, wrapper classes become Mixins
+- 1.21+: No remapping needed, direct access to Minecraft classes
+- 1.19+: Event Groups replace single `onEvent()` binding
+
+## Important Notes
+- KubeJS JavaScript is NOT standard JavaScript - missing features, no traditional runtime
+- Rhino uses Reflection, not a native JS engine
+- Single Player = Client + Server scripts running simultaneously
+- Ambiguous method calls require fully qualified method signatures Example: (`obj["getByName(java.lang.String)"]("example")`)
+- All event listening relies on Functional Interface proxies
